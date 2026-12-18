@@ -12,7 +12,7 @@ export default async function MapPage() {
   const sorted = [...states].sort((a, b) => a.name_ms.localeCompare(b.name_ms));
   return (
     // Full-bleed: out of the page column, between the header and the phone tab bar.
-    <div className="relative left-1/2 -mt-6 h-[calc(100dvh-7.5rem-env(safe-area-inset-bottom))] w-screen -translate-x-1/2 md:h-[calc(100dvh-3.5rem)]">
+    <div className="map-frame relative left-1/2 -mt-6 w-screen -translate-x-1/2">
       <MapView points={points} states={sorted} lang={lang} now={nowMs()} />
     </div>
   );

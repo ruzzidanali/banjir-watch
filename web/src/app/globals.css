@@ -66,6 +66,20 @@ html.js [data-reveal] {
   outline-offset: 2px;
 }
 
+/* The map fills the screen between the header (3.5rem) and the phone tab bar (4rem + safe area).
+   Plain CSS on purpose: env() inside a Tailwind class name doesn't survive. vh first for old browsers. */
+.map-frame {
+  height: calc(100vh - 7.5rem);
+  height: calc(100dvh - 7.5rem - env(safe-area-inset-bottom, 0px));
+  min-height: 360px;
+}
+@media (min-width: 768px) {
+  .map-frame {
+    height: calc(100vh - 3.5rem);
+    height: calc(100dvh - 3.5rem);
+  }
+}
+
 /* MapLibre controls in the dark theme. */
 .maplibregl-ctrl-group {
   background: var(--color-deep) !important;
