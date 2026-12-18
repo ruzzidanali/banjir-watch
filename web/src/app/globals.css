@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #08121a;
+  --color-deep: #0e1c27;
+  --color-deep-2: #142636;
+  --color-ink: #e6eef3;
+  --color-muted: #8aa0b0;
+  --color-rule: #1f3445;
+  --color-water: #4cc3f0;
+  --color-water-soft: #12324a;
+  --color-bahaya: #f0464b;
+  --color-amaran: #f5892b;
+  --color-waspada: #f2c53d;
+  --color-normal: #35c27a;
+
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--color-night);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 500px at 50% -200px, #10324a 0%, transparent 70%),
+    var(--color-night);
+}
+
+/* Levels line up in columns. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* GSAP reveals start hidden only when JavaScript runs. If the script is slow or fails, they show anyway
+   after 0.8 s, so station cards are never left blank on a bad connection. */
+html.js [data-reveal] {
+  visibility: hidden;
+  animation: bw-show 0s linear 0.8s forwards;
+}
+@keyframes bw-show {
+  to {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    visibility: visible;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
+}
+
+/* MapLibre controls in the dark theme. */
+.maplibregl-ctrl-group {
+  background: var(--color-deep) !important;
+  border: 1px solid var(--color-rule);
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-rule) !important;
+}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) hue-rotate(180deg);
+}
+.maplibregl-ctrl-attrib {
+  background: rgb(8 18 26 / 0.75) !important;
+  color: var(--color-muted);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--color-ink) !important;
+}
