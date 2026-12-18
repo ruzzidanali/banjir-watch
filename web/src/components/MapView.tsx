@@ -155,7 +155,8 @@ export default function MapView({ points, states, lang, now }: { points: MapPoin
 
   return (
     <div className="relative h-full w-full">
-      <div ref={box} role="region" className="absolute inset-0 bg-deep" aria-label={t(lang, "map")} />
+      {/* Inline position: MapLibre's stylesheet sets .maplibregl-map { position: relative }, which would collapse it. */}
+      <div ref={box} role="region" className="bg-deep" style={{ position: "absolute", inset: 0 }} aria-label={t(lang, "map")} />
 
       {!ready && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-muted">{t(lang, "mapLoading")}</p>}
       {failed && <p className="absolute inset-0 grid place-items-center px-6 text-center text-sm text-amaran">{t(lang, "mapFailed")}</p>}
