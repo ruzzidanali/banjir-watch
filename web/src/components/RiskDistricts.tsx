@@ -3,6 +3,7 @@ import type { DistrictRisk } from "@/lib/db";
 import { t, type Lang } from "@/lib/i18n";
 import { districtAnchor } from "@/lib/risk";
 import { statusColor, statusIcon, statusLabel } from "@/lib/status";
+import PpsLink from "./PpsLink";
 import Reveal from "./Reveal";
 import StatusChip from "./StatusChip";
 
@@ -60,6 +61,7 @@ export default function RiskDistricts({ rows, lang, limit }: { rows: DistrictRis
         </Reveal>
       )}
       <p className="mt-3 text-xs text-muted">{t(lang, "riskNote")}</p>
+      {rows.length > 0 && <PpsLink lang={lang} />}
     </section>
   );
 }

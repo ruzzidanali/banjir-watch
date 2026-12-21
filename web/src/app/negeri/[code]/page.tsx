@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PpsLink from "@/components/PpsLink";
 import Reveal from "@/components/Reveal";
 import StationCard from "@/components/StationCard";
 import { getLang } from "@/lib/cookies";
@@ -56,6 +57,8 @@ export default async function StatePage({ params }: Props) {
           {meta.rising > 0 && <span className="text-amaran">↑ {t(lang, "risingN", { n: meta.rising })}</span>}
         </p>
       )}
+
+      <PpsLink lang={lang} />
 
       {districts.map(([district, list]) => (
         <section key={district} id={districtAnchor(district)} className="mt-8 scroll-mt-20">

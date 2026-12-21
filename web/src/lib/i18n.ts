@@ -83,6 +83,9 @@ const bm = {
   riskCount: "{n} daripada {total} sungai melebihi paras",
   riskNone: "Tiada daerah dengan sungai pada paras Waspada atau lebih tinggi sekarang.",
   legendRisk: "Bulatan besar = kawasan berisiko",
+  ppsTitle: "Pusat pemindahan (PPS) dibuka",
+  ppsText: "Senarai PPS yang dibuka dan jumlah mangsa dikemas kini oleh JKM dan NADMA. Semak di portal rasmi atau aplikasi MyDIMS.",
+  ppsLink: "Semak PPS aktif (portal rasmi)",
 };
 
 const en: typeof bm = {
@@ -168,6 +171,9 @@ const en: typeof bm = {
   riskCount: "{n} of {total} rivers above normal",
   riskNone: "No district has a river at Alert level or higher right now.",
   legendRisk: "Large circle = area at risk",
+  ppsTitle: "Open evacuation centres (PPS)",
+  ppsText: "JKM and NADMA keep the list of open evacuation centres and evacuee numbers. Check the official portal or the MyDIMS app.",
+  ppsLink: "Check active PPS (official portal)",
 };
 
 export type Key = keyof typeof bm;
