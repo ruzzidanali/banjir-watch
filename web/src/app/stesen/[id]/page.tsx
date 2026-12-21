@@ -15,7 +15,8 @@ import { statusColor } from "@/lib/status";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ jam?: string }> };
 
-const validId = (id: string) => /^[A-Za-z0-9_.-]{1,40}$/.test(id);
+// JPS graph ids: digits, letters, _ . - and, for a few stations, a space ("SG MUAR").
+const validId = (id: string) => /^[A-Za-z0-9_. -]{1,40}$/.test(id);
 const decode = (raw: string) => {
   try {
     return decodeURIComponent(raw);
