@@ -77,6 +77,12 @@ const bm = {
   navMain: "Menu utama",
   navTabs: "Navigasi",
   levelNow: "Paras sekarang",
+  riskTitle: "Kawasan berisiko",
+  riskIntro: "Daerah yang ada sungai pada paras Waspada atau lebih tinggi sekarang.",
+  riskNote: "Berdasarkan paras sungai JPS, bukan laporan banjir. Kawasan lain juga boleh banjir akibat hujan lebat atau longkang tersumbat.",
+  riskCount: "{n} daripada {total} sungai melebihi paras",
+  riskNone: "Tiada daerah dengan sungai pada paras Waspada atau lebih tinggi sekarang.",
+  legendRisk: "Bulatan besar = kawasan berisiko",
 };
 
 const en: typeof bm = {
@@ -156,6 +162,12 @@ const en: typeof bm = {
   navMain: "Main menu",
   navTabs: "Navigation",
   levelNow: "Level now",
+  riskTitle: "Areas at risk",
+  riskIntro: "Districts with a river at Alert level or higher right now.",
+  riskNote: "Based on JPS river levels, not flood reports. Other areas can also flood from heavy rain or blocked drains.",
+  riskCount: "{n} of {total} rivers above normal",
+  riskNone: "No district has a river at Alert level or higher right now.",
+  legendRisk: "Large circle = area at risk",
 };
 
 export type Key = keyof typeof bm;

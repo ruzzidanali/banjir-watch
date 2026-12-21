@@ -7,6 +7,7 @@ import { getLang } from "@/lib/cookies";
 import { stationsIn, summary } from "@/lib/db";
 import { t } from "@/lib/i18n";
 import { nowMs } from "@/lib/time";
+import { districtAnchor } from "@/lib/risk";
 import { isStateCode } from "@/lib/states";
 import { severity, statusColor, statusIcon, statusLabel } from "@/lib/status";
 
@@ -57,7 +58,7 @@ export default async function StatePage({ params }: Props) {
       )}
 
       {districts.map(([district, list]) => (
-        <section key={district} className="mt-8">
+        <section key={district} id={districtAnchor(district)} className="mt-8 scroll-mt-20">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">
             {t(lang, "district")} {district} <span className="num font-normal">({list.length})</span>
           </h2>

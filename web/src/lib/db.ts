@@ -38,6 +38,20 @@ export type StateSummary = {
   stale: number;
   rising: number;
 };
+export type RiskRiver = { id: string; name: string; status: string; level: number | null; trend: string };
+export type DistrictRisk = {
+  state_code: string;
+  state_name_ms: string;
+  state_name_en: string;
+  district: string;
+  lat: number;
+  lon: number;
+  worst: string;
+  raised: number;
+  rising: number;
+  total: number;
+  rivers: RiskRiver[];
+};
 export type Health = { last_ok_at: string | null; newest_reading: string | null; states_ok: number; healthy: boolean };
 
 function client() {
@@ -64,6 +78,7 @@ export const health = cached(async (): Promise<Health> => {
   const [h] = await rpc<Health>("health");
   return h ?? { last_ok_at: null, newest_reading: null, states_ok: 0, healthy: false };
 }, "health");
+export const districtRisk = cached(() => rpc<DistrictRisk>("district_risk"), "risk");
 export const stationsIn = cached((state: string) => rpc<StateStation>("stations_in", { p_state: state }), "state");
 export const stationDetail = cached(async (id: string) => (await rpc<StationDetail>("station_detail", { p_id: id }))[0] ?? null, "station");
 export const stationHistory = cached((id: string, hours: number) => rpc<HistoryPoint>("station_history", { p_id: id, p_hours: hours }), "history");

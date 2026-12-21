@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import type { Map as MLMap } from "maplibre-gl";
-import type { MapPoint, StateSummary } from "@/lib/db";
+import type { DistrictRisk, MapPoint, StateSummary } from "@/lib/db";
 import { t, type Lang } from "@/lib/i18n";
+import { riskRadiusStops } from "@/lib/risk";
 import { statusColor, statusIcon, statusLabel } from "@/lib/status";
 import Ago from "./Ago";
 import StatusChip from "./StatusChip";
@@ -27,7 +28,7 @@ const boundsOf = (pts: MapPoint[]): Bounds | null => {
   return [[w, s], [e, n]];
 };
 
-export default function MapView({ points, states, lang, now }: { points: MapPoint[]; states: StateSummary[]; lang: Lang; now: number }) {
+export default function MapView({ points, states, risk, lang, now }: { points: MapPoint[]; states: StateSummary[]; risk: DistrictRisk[]; lang: Lang; now: number }) {
   const box = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -72,6 +73,32 @@ export default function MapView({ points, states, lang, now }: { points: MapPoin
                 geometry: { type: "Point", coordinates: [p.lon, p.lat] },
                 properties: { id: p.jps_id, status: p.status, approx: p.approx, stale: p.stale, state: p.state_code },
               })),
+            },
+          });
+          // Kawasan berisiko: a soft disc about 12 km around each district with a river at Waspada or worse.
+          map.addSource("risk", {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: risk.map((d) => ({
+                type: "Feature",
+                geometry: { type: "Point", coordinates: [d.lon, d.lat] },
+                properties: { status: d.worst, state: d.state_code },
+              })),
+            },
+          });
+          const [za, ra, zb, rb] = riskRadiusStops(12);
+          map.addLayer({
+            id: "risk",
+            type: "circle",
+            source: "risk",
+            paint: {
+              "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], za, ra, zb, rb] as never,
+              "circle-color": COLOR as never,
+              "circle-opacity": 0.16,
+              "circle-stroke-color": COLOR as never,
+              "circle-stroke-width": 1.5,
+              "circle-stroke-opacity": 0.55,
             },
           });
           map.addLayer({
@@ -134,7 +161,7 @@ export default function MapView({ points, states, lang, now }: { points: MapPoin
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [points]);
+  }, [points, risk]);
 
   // State filter: show only that state's stations and fly to them.
   useEffect(() => {
@@ -142,6 +169,7 @@ export default function MapView({ points, states, lang, now }: { points: MapPoin
     if (!map || !ready) return;
     const f = state ? ["==", ["get", "state"], state] : null;
     map.setFilter("dots", f as never);
+    map.setFilter("risk", f as never);
     map.setFilter("pulse", (f ? ["all", f, ["==", ["get", "status"], "danger"], ["!", ["get", "stale"]]] : ["all", ["==", ["get", "status"], "danger"], ["!", ["get", "stale"]]]) as never);
     const b = boundsOf(state ? points.filter((p) => p.state_code === state) : points);
     if (b) map.fitBounds(b, { padding: 50, maxZoom: 11, duration: 700 });
@@ -187,7 +215,11 @@ export default function MapView({ points, states, lang, now }: { points: MapPoin
                 {statusIcon(k)} {statusLabel(lang, k)}
               </li>
             ))}
-            <li className="pt-1 text-muted">{t(lang, "legendApprox")}</li>
+            <li className="flex items-center gap-2 pt-1 text-muted">
+              <span className="inline-block h-3.5 w-3.5 rounded-full border border-amaran/60 bg-amaran/20" />
+              {t(lang, "legendRisk")}
+            </li>
+            <li className="text-muted">{t(lang, "legendApprox")}</li>
             <li className="text-muted">{t(lang, "legendStale")}</li>
           </ul>
         </details>
