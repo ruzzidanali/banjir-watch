@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NearMe from "@/components/NearMe";
 import StateGrid from "@/components/StateGrid";
+import Reveal from "@/components/Reveal";
 import RiskDistricts from "@/components/RiskDistricts";
 import SummaryStrip from "@/components/SummaryStrip";
 import Waterline from "@/components/Waterline";
